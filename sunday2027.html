@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
 <title>2027년 주일 순번 정하기</title>
-<meta property="og:title" content="2027년 주일 순번 정하기"><meta property="og:description" content="원하는 주일을 고르고 카톡으로 보내면 순번이 정해집니다">
+<meta property="og:title" content="2027년 주일 순번 정하기"><meta property="og:description" content="이름을 누르고 원하는 주일을 골라 저장해 주세요">
 <style>
 :root{--ink:#1c2b2e;--sub:#566468;--line:#cfd8d9;--soft:#f1f5f5;--teal:#00707e;--tealbg:#d5eef0;--och:#8a5a08;--ochbg:#f7e8c9;--r:10px}
 *{box-sizing:border-box}
@@ -74,27 +74,35 @@ dialog .o small{font-weight:500}dialog .o[aria-pressed=true]{border-color:var(--
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media print{nav,.bar,.noprint,#toast{display:none!important}main{padding-bottom:0}.res .d,.tally button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.d{min-height:44px}}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;max-width:640px}
+.names button{min-height:56px;border:2px solid var(--line);border-radius:var(--r);background:#fff;font-weight:700;line-height:1.25;padding:4px}
+.names button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.names small{display:block;font-size:13px;font-weight:600;color:var(--teal)}.names [aria-pressed=true] small{color:#fff}
+#sv{flex:1;max-width:640px}
 </style></head><body>
 <header><h1><a href="sunday2027.html" id="home">2027년 주일 순번 정하기</a></h1><p class="sub">다섯 명이 주일 52번을 나누어 맡습니다</p>
 <nav role="tablist"><button role="tab" id="t1" aria-controls="s1">날짜 고르기</button><button role="tab" id="t2" aria-controls="s2">모으기 · 순번</button></nav></header>
 <main>
 <section id="s1" role="tabpanel" aria-labelledby="t1">
-<label class="f" for="nm">이름</label><input type="text" id="nm" maxlength="12" autocomplete="off" placeholder="이름을 적어 주세요">
+<h2 id="nh">이름을 눌러 주세요</h2>
+<div class="names" id="names" role="group" aria-labelledby="nh"></div>
+<div id="cal" hidden>
 <h2>날짜를 눌러 표시해 주세요</h2>
 <p class="sub">한 사람이 10~11번 맡습니다. 원하는 날은 넉넉히 고를수록 맞추기 쉽습니다.<br>「첫째 주」를 누르면 매달 첫째 주가 한꺼번에 표시됩니다.</p>
 <div class="brush"><button class="g" id="bg"></button><button class="n" id="bn"></button></div>
 <div class="year" id="pick"></div>
 <div class="row"><button class="btn s" id="clr">모두 지우기</button></div>
-<div class="bar"><button class="btn p" id="send">내 선택 보내기</button><button class="btn" id="copy1">복사</button></div>
+<div class="bar"><button class="btn p" id="sv">저장</button></div>
+</div>
 </section>
 <section id="s2" role="tabpanel" aria-labelledby="t2" hidden>
 <div id="in"></div>
 <div id="org" class="noprint">
-<h2>받은 선택 모으기</h2><p class="sub">카톡으로 받은 글을 그대로 붙여넣으세요. 여러 명 것을 한꺼번에 넣어도 됩니다.</p>
+<div id="man"><h2>받은 선택 모으기</h2><p class="sub">카톡으로 받은 글을 그대로 붙여넣으세요. 여러 명 것을 한꺼번에 넣어도 됩니다.</p>
 <div class="row" style="align-items:stretch"><textarea id="paste" rows="3" aria-label="받은 글 붙여넣기" placeholder="여기에 붙여넣기"></textarea></div>
-<div class="row"><button class="btn p" id="add">모으기</button><button class="btn" id="mine">내 선택도 넣기</button></div>
+<div class="row"><button class="btn p" id="add">모으기</button></div></div>
+<h2>다섯 명 선택</h2>
 <ul class="ppl" id="ppl"></ul>
-<div class="row"><input type="text" id="nn" maxlength="12" aria-label="선택 없이 넣을 이름" placeholder="날짜 상관없는 사람" style="flex:1"><button class="btn" id="addn">이름만 넣기</button></div>
 <div class="row"><button class="btn p" id="go">순번 만들기</button><span id="gom" class="sub"></span></div>
 </div>
 <div id="out"></div>
@@ -102,15 +110,21 @@ dialog .o small{font-weight:500}dialog .o[aria-pressed=true]{border-color:var(--
 <dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
-const N=5,$=s=>document.getElementById(s),BASE=location.href.split('#')[0],KEY='sunday2027';
+const N=5,$=s=>document.getElementById(s),BASE=location.href.split('#')[0],KEY='sunday2027v2',Z='0'.repeat(52);
+const NAMES=['고대윤','최민석','이인창','김인철','고정의'];
+/* 구글 시트 주소를 넣으면 다섯 명 선택이 한곳에 저장됨. 비어 있으면 이 휴대폰에만 저장 */
+const API='';
 const HOL={'2-7':'설날','6-6':'현충일','8-15':'광복절','10-3':'개천절'};
 const S=[];for(let d=new Date(2027,0,3);d.getFullYear()===2027;d.setDate(d.getDate()+7))S.push({m:d.getMonth()+1,d:d.getDate(),w:Math.ceil(d.getDate()/7)});
 const COL=[['#0b4f8a','#dbe9f7'],['#0d6143','#d9efe4'],['#7a4300','#fbe6cb'],['#6a2c86','#eedff5'],['#3d4a4f','#e2e7e9']];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),lab=i=>S[i].m+'/'+S[i].d,cln=s=>s.replace(/\s+/g,' ').trim().slice(0,12);
-/* 저장 : 이 휴대폰 안에만 */
-let st={me:{n:'',c:'0'.repeat(52)},got:[],res:null};
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.me&&o.me.c.length===52)st=o}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* 저장 */
+const okc=c=>typeof c==='string'&&/^[012]{52}$/.test(c);
+let st={who:-1,my:NAMES.map(()=>Z),got:NAMES.map(()=>null),res:null};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.my.length===N&&o.my.every(okc)&&o.got.length===N)st=o;
+ else{const p=JSON.parse(localStorage.getItem('sunday2027'));if(p){const i=NAMES.indexOf(p.me.n);if(i>=0&&okc(p.me.c)){st.who=i;st.my[i]=p.me.c}p.got.forEach(g=>{const k=NAMES.indexOf(g.n);if(k>=0&&okc(g.c))st.got[k]=g})}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch(e){return false}};
+const me=()=>({n:NAMES[st.who],c:st.my[st.who]}),dirty=i=>st.my[i]!==(st.got[i]?st.got[i].c:Z);
 /* 링크 글자 : 이름 + 52칸(0 상관없음 1 원함 2 안 됨) + 검사 글자 */
 const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const ub64=s=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
@@ -141,39 +155,48 @@ const WK=['','첫째','둘째','셋째','넷째','다섯째'],at={};S.forEach((s
 function year(cell,col){let h='';for(const r of[[1,6],[7,12]]){h+='<div class="half"><span class="h hd"></span>';for(let w=1;w<=5;w++)h+=col?`<button class="h hd" data-w="${w}" aria-label="매달 ${WK[w]} 주 모두">${WK[w]} 주</button>`:`<span class="h hd">${WK[w]} 주</span>`;
  for(let m=r[0];m<=r[1];m++){h+=`<span class="m">${m}월</span>`;for(let w=1;w<=5;w++){const i=at[m+'-'+w];h+=i===undefined?'<span class="d x"></span>':cell(i)}}h+='</div>'}return h}
 let brush='1';
-function drawPick(){const c=st.me.c,g=[...c].filter(x=>x==='1').length,n=[...c].filter(x=>x==='2').length;
+function drawNames(){$('names').innerHTML=NAMES.map((n,i)=>`<button data-w="${i}" aria-pressed="${st.who===i}">${n}${st.got[i]&&!dirty(i)?'<small>저장됨</small>':dirty(i)?'<small>저장 전</small>':''}</button>`).join('');
+ $('cal').hidden=st.who<0;if(st.who>=0){const k=st.got[st.who]&&!dirty(st.who);$('sv').textContent=k?'저장됨':`${NAMES[st.who]} 저장`}}
+$('names').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w;st.who=i;if(st.my[i]===Z&&st.got[i])st.my[i]=st.got[i].c;save();drawPick();$('names').querySelector(`[data-w="${i}"]`).focus({preventScroll:true})};
+function drawPick(){drawNames();if(st.who<0)return;const c=me().c,g=[...c].filter(x=>x==='1').length,n=[...c].filter(x=>x==='2').length;
  $('bg').innerHTML=`원하는 날 <b>${g}</b>`;$('bn').innerHTML=`안 되는 날 <b>${n}</b>`;$('bg').setAttribute('aria-pressed',brush==='1');$('bn').setAttribute('aria-pressed',brush==='2');
  $('pick').innerHTML=year(i=>{const k=c[i],h=HOL[S[i].m+'-'+S[i].d];return `<button class="d ${k==='1'?'g':k==='2'?'n':''} ${h?'hol':''}" data-i="${i}" aria-label="${S[i].m}월 ${S[i].d}일${h?' '+h:''} ${k==='1'?'원함':k==='2'?'안 됨':'표시 없음'}"><span class="t">${S[i].d}</span>${k!=='0'||h?`<small>${k==='1'?'원함':k==='2'?'안 됨':h}</small>`:''}</button>`},true)}
-const put=(i,v)=>{st.me.c=st.me.c.slice(0,i)+v+st.me.c.slice(i+1)};
+const put=(i,v)=>{const c=me().c;st.my[st.who]=c.slice(0,i)+v+c.slice(i+1)};
 $('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;let f;
- if(b.dataset.i!==undefined){const i=+b.dataset.i;put(i,st.me.c[i]===brush?'0':brush);f=`[data-i="${i}"]`}
- else{const w=+b.dataset.w,l=S.map((s,i)=>i).filter(i=>S[i].w===w),all=l.every(i=>st.me.c[i]===brush);l.forEach(i=>put(i,all?'0':brush));f=`[data-w="${w}"]`}
+ if(b.dataset.i!==undefined){const i=+b.dataset.i;put(i,me().c[i]===brush?'0':brush);f=`[data-i="${i}"]`}
+ else{const w=+b.dataset.w,l=S.map((s,i)=>i).filter(i=>S[i].w===w),all=l.every(i=>me().c[i]===brush);l.forEach(i=>put(i,all?'0':brush));f=`[data-w="${w}"]`}
  save();drawPick();const el=[...$('pick').querySelectorAll(f)].find(x=>x.offsetParent);el&&el.focus({preventScroll:true})};
 $('bg').onclick=()=>{brush='1';drawPick()};$('bn').onclick=()=>{brush='2';drawPick()};
-$('clr').onclick=()=>{if(/[12]/.test(st.me.c)&&confirm('표시한 날짜를 모두 지울까요?')){st.me.c='0'.repeat(52);save();drawPick()}};
-$('nm').value=st.me.n;$('nm').oninput=()=>{st.me.n=cln($('nm').value);save()};
+$('clr').onclick=()=>{if(/[12]/.test(me().c)&&confirm('표시한 날짜를 모두 지울까요?')){st.my[st.who]=Z;save();drawPick()}};
 let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)};
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}}
 async function give(t,sh,ok){if(sh&&navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
  if(await copy(t))toast(ok);else prompt('아래 글을 길게 눌러 복사해 주세요',t)}
-const ready=()=>{if(!st.me.n){toast('이름을 먼저 적어 주세요');$('nm').focus();return false}if(!/[12]/.test(st.me.c)){toast('날짜를 하나 이상 골라 주세요');return false}return true};
-const myText=()=>{const l=v=>S.map((s,i)=>i).filter(i=>st.me.c[i]===v).map(lab).join(', ')||'없음';return `[2027 주일 순번] ${st.me.n}\n원하는 날: ${l('1')}\n안 되는 날: ${l('2')}\n${BASE}#p=${enc(st.me)}`};
-$('send').onclick=()=>ready()&&give(myText(),true,'복사했습니다. 카톡에 붙여넣어 보내 주세요');$('copy1').onclick=()=>ready()&&give(myText(),false,'복사했습니다. 카톡에 붙여넣어 보내 주세요');
+const myText=()=>{const p=me(),l=v=>S.map((s,i)=>i).filter(i=>p.c[i]===v).map(lab).join(', ')||'없음';return `[2027 주일 순번] ${p.n}\n원하는 날: ${l('1')}\n안 되는 날: ${l('2')}\n${BASE}#p=${enc(p)}`};
+/* 한곳에 저장 (구글 시트) */
+async function sheet(body){const r=await fetch(API+(body?'':'?t='+Date.now()),body?{method:'POST',body:JSON.stringify(body)}:{}),o=await r.json();if(!o||!Array.isArray(o.c)||o.c.length!==N)throw 0;
+ let ch=false;o.c.forEach((c,i)=>{const old=st.got[i]&&st.got[i].c,clean=!dirty(i);c=okc(c)?c:null;if((old||null)===c)return;ch=true;st.got[i]=c?{n:NAMES[i],c}:null;if(clean&&c)st.my[i]=c});if(ch){st.res=null;save()}}
+async function pull(){if(!API)return;try{await sheet()}catch(e){toast('저장된 선택을 불러오지 못했습니다. 인터넷을 확인해 주세요');return}drawPick();if(!$('s2').hidden)drawOrg()}
+async function keep(i,c){if(API){try{await sheet({i,c})}catch(e){toast('저장하지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return false}}
+ put1({n:NAMES[i],c});if(!save()){toast('이 휴대폰에 저장하지 못했습니다. 다른 브라우저로 열어 주세요');return false}return true}
+$('sv').onclick=async()=>{const p=me();if(!/[12]/.test(p.c)&&!confirm('표시한 날짜가 없습니다. 아무 날이나 괜찮은 것으로 저장할까요?'))return;
+ $('sv').disabled=true;const ok=await keep(st.who,p.c);$('sv').disabled=false;drawPick();if(!ok)return;const D=$('dlg');
+ D.innerHTML=`<h2>${p.n} 선택을 저장했습니다</h2><p>원하는 날 ${cnt(p.c,'1')} · 안 되는 날 ${cnt(p.c,'2')}</p>`+(API?'<p class="sub">다시 골라 저장하면 새것으로 바뀝니다.</p>':'<p class="sub">지금은 이 휴대폰에만 저장되어 있습니다. 순번을 모으는 분에게 보내 주세요.</p><div class="row"><button class="btn p" data-g="1">카톡으로 보내기</button></div>')+'<div class="row"><button class="btn s" data-g="0">닫기</button></div>';
+ D.onclick=v=>{const o=v.target.closest('[data-g]');if(v.target!==D&&!o)return;D.close();if(o&&o.dataset.g==='1')give(myText(),true,'복사했습니다. 카톡에 붙여넣어 보내 주세요')};D.showModal()};
 /* 모으기 */
 let view=null,hi=-1;
-function put1(p){const i=st.got.findIndex(x=>x.n===p.n);if(i>=0){if(st.got[i].c===p.c)return '그대로';st.got[i]=p;st.res=null;save();return '바꿈'}if(st.got.length>=N)return '넘침';st.got.push(p);st.res=null;save();return '넣음'}
-function report(ps){const o={};ps.forEach(p=>{(o[put1(p)]??=[]).push(p.n)});const t=[];if(o['넣음'])t.push(o['넣음'].join(', ')+' 선택을 모았습니다');if(o['바꿈'])t.push(o['바꿈'].join(', ')+' 선택을 새것으로 바꿨습니다');if(o['그대로'])t.push(o['그대로'].join(', ')+' 선택은 이미 있습니다');if(o['넘침'])t.push('이미 다섯 명이라 '+o['넘침'].join(', ')+' 선택은 넣지 못했습니다. 한 명을 빼고 다시 넣어 주세요');return [t.join('. ')+'.',!!o['넘침']]}
+function put1(p){const i=NAMES.indexOf(p.n);if(i<0)return '없음';if(st.got[i]&&st.got[i].c===p.c)return '그대로';const had=!!st.got[i],cl=!dirty(i);st.got[i]={n:p.n,c:p.c};if(cl)st.my[i]=p.c;st.res=null;save();return had?'바꿈':'넣음'}
+function report(ps){const o={};ps.forEach(p=>{(o[put1(p)]??=[]).push(p.n)});const t=[];if(o['넣음'])t.push(o['넣음'].join(', ')+' 선택을 모았습니다');if(o['바꿈'])t.push(o['바꿈'].join(', ')+' 선택을 새것으로 바꿨습니다');if(o['그대로'])t.push(o['그대로'].join(', ')+' 선택은 이미 있습니다');if(o['없음'])t.push(o['없음'].join(', ')+' 이름은 다섯 명 명단에 없어 넣지 못했습니다');return [t.join('. ')+'.',!!o['없음']]}
 $('add').onclick=()=>{const t=$('paste').value,ps=[...t.matchAll(/#p=([\w.-]+)/g)].map(m=>dec(m[1])),ok=ps.filter(Boolean),r=t.match(/#r=([\w.-]+)/);
  if(!ps.length&&r&&decR(r[1])){view=decR(r[1]);$('paste').value='';drawOrg();return}
  if(!ps.length){toast('선택 링크가 보이지 않습니다. 받은 글을 끝까지 복사해 주세요');return}
  let[m,w]=ok.length?report(ok):['',false];if(ok.length<ps.length){m+=` 링크 ${ps.length-ok.length}개는 잘려서 읽지 못했습니다. 다시 받아 주세요.`;w=true}else $('paste').value='';note(m,w);drawOrg()};
-$('mine').onclick=()=>{if(!st.me.n||!/[12]/.test(st.me.c)){toast('「날짜 고르기」에서 이름과 날짜를 먼저 골라 주세요');return}note(...report([{...st.me}]));drawOrg()};
-$('addn').onclick=()=>{const n=cln($('nn').value);if(!n){$('nn').focus();return}if(st.got.some(x=>x.n===n)){toast('이미 있는 이름입니다');return}$('nn').value='';note(...report([{n,c:'0'.repeat(52)}]));drawOrg()};
 const note=(m,w)=>{$('in').innerHTML=m?`<p class="msg ${w?'w':'ok'}" role="status">${esc(m)}</p>`:''};
 const cnt=(c,v)=>[...c].filter(x=>x===v).length;
-function drawOrg(){$('ppl').innerHTML=Array.from({length:N},(_,i)=>{const p=st.got[i];return p?`<li><span class="dot" style="background:${COL[i][0]}"></span><span class="w"><b>${esc(p.n)}</b><span>${/[12]/.test(p.c)?`원하는 날 ${cnt(p.c,'1')} · 안 되는 날 ${cnt(p.c,'2')}`:'아무 날이나 괜찮음'}</span></span><button class="btn s" data-x="${i}" aria-label="${esc(p.n)} 빼기">빼기</button></li>`:`<li class="e">${i+1}번째 사람 기다리는 중</li>`}).join('');
- const k=N-st.got.length;$('go').disabled=k>0;$('gom').textContent=k?`${k}명 더 모이면 만들 수 있습니다`:'';$('org').hidden=!!view;drawRes()}
-$('ppl').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const p=st.got[+b.dataset.x];if(confirm(p.n+' 선택을 뺄까요?')){st.got.splice(+b.dataset.x,1);st.res=null;save();note('');drawOrg()}};
+function drawOrg(){$('man').hidden=!!API;$('ppl').innerHTML=NAMES.map((n,i)=>{const p=st.got[i];return `<li class="${p?'':'e'}"><span class="dot" style="background:${p?COL[i][0]:'#cfd8d9'}"></span><span class="w"><b>${n}</b><span>${!p?'아직 저장 전':/[12]/.test(p.c)?`원하는 날 ${cnt(p.c,'1')} · 안 되는 날 ${cnt(p.c,'2')}`:'아무 날이나 괜찮음'}</span></span>${p?(API?'':`<button class="btn s" data-x="${i}" aria-label="${n} 빼기">빼기</button>`):`<button class="btn s" data-any="${i}" aria-label="${n} 아무 날이나">아무 날이나</button>`}</li>`}).join('');
+ const k=st.got.filter(p=>!p).length;$('go').disabled=k>0;$('gom').textContent=k?`${k}명 더 저장하면 만들 수 있습니다`:'';$('org').hidden=!!view;drawRes()}
+$('ppl').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x!==undefined){const i=+b.dataset.x;if(confirm(NAMES[i]+' 선택을 뺄까요?')){st.got[i]=null;st.res=null;save();note('');drawPick();drawOrg()}}
+ else{const i=+b.dataset.any;if(confirm(NAMES[i]+' 님은 아무 날이나 괜찮은 것으로 넣을까요?')){b.disabled=true;await keep(i,Z);drawPick();drawOrg()}}};
 function make(){$('go').disabled=true;$('gom').textContent='순번을 짜는 중입니다';setTimeout(()=>{const old=st.res&&st.res.a.join('');let a;for(let t=0;t<4;t++){a=solve(st.got,(Math.random()*4e9)|1);if(a.join('')!==old)break}st.res={p:st.got.map(x=>({...x})),a};save();hi=-1;drawOrg();$('out').scrollIntoView({block:'start'})},30)}
 $('go').onclick=make;
 const cur=()=>view||st.res;
@@ -190,8 +213,8 @@ $('out').onclick=e=>{const q=e.target.closest('[data-q]');if(q){hi=hi===+q.datas
  D.innerHTML=`<h2>${S[i].m}월 ${S[i].d}일</h2>`+r.p.map((p,q)=>`<button class="o" data-o="${q}" aria-pressed="${r.a[i]===q}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><span>${esc(p.n)}</span><small>${p.c[i]==='1'?'원함':p.c[i]==='2'?'안 됨':'상관없음'} · 지금 ${r.a.filter(x=>x===q).length}번</small></button>`).join('')+'<div class="row"><button class="btn s" data-o="-1">닫기</button></div>';
  D.onclick=v=>{const o=v.target.closest('[data-o]');if(v.target===D){D.close();return}if(!o)return;if(+o.dataset.o>=0){r.a[i]=+o.dataset.o;save();drawRes()}D.close()};D.showModal()};
 function tab(n){for(const k of[1,2]){$('s'+k).hidden=k!==n;$('t'+k).setAttribute('aria-selected',k===n)}if(n===2)drawOrg()}
-$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>{tab(2);pull()};
 function open1(){const h=location.hash;let m;if(m=h.match(/^#p=(.+)/)){const p=dec(m[1]);history.replaceState(null,'',BASE);if(p)note(...report([p]));else note('링크가 잘려 읽지 못했습니다. 보낸 분께 다시 받아 주세요.',true);view=null;tab(2)}
  else if(m=h.match(/^#r=(.+)/)){const r=decR(m[1]);if(r){view=r;note('')}else note('링크가 잘려 읽지 못했습니다. 보낸 분께 다시 받아 주세요.',true);tab(2)}else tab(1)}
-drawPick();open1();addEventListener('hashchange',open1);
+drawPick();open1();pull();addEventListener('hashchange',open1);
 </script></body></html>
