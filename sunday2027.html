@@ -113,7 +113,7 @@ dialog .o small{font-weight:500}dialog .o[aria-pressed=true]{border-color:var(--
 const N=5,$=s=>document.getElementById(s),BASE=location.href.split('#')[0],KEY='sunday2027v2',Z='0'.repeat(52);
 const NAMES=['고대윤','최민석','이인창','김인철','고정의'];
 /* 구글 시트 주소를 넣으면 다섯 명 선택이 한곳에 저장됨. 비어 있으면 이 휴대폰에만 저장 */
-const API='';
+const API='https://script.google.com/macros/s/AKfycbw3ZNjHX1c-eacKWMBZ-6slfNduJgOn6aDAXITwY2i-Lsx9SISM2i6HNfKuhksnSw_iEQ/exec';
 const HOL={'2-7':'설날','6-6':'현충일','8-15':'광복절','10-3':'개천절'};
 const S=[];for(let d=new Date(2027,0,3);d.getFullYear()===2027;d.setDate(d.getDate()+7))S.push({m:d.getMonth()+1,d:d.getDate(),w:Math.ceil(d.getDate()/7)});
 const COL=[['#0b4f8a','#dbe9f7'],['#0d6143','#d9efe4'],['#7a4300','#fbe6cb'],['#6a2c86','#eedff5'],['#3d4a4f','#e2e7e9']];
@@ -180,7 +180,7 @@ async function pull(){if(!API)return;try{await sheet()}catch(e){toast('저장된
 async function keep(i,c){if(API){try{await sheet({i,c})}catch(e){toast('저장하지 못했습니다. 인터넷을 확인하고 다시 눌러 주세요');return false}}
  put1({n:NAMES[i],c});if(!save()){toast('이 휴대폰에 저장하지 못했습니다. 다른 브라우저로 열어 주세요');return false}return true}
 $('sv').onclick=async()=>{const p=me();if(!/[12]/.test(p.c)&&!confirm('표시한 날짜가 없습니다. 아무 날이나 괜찮은 것으로 저장할까요?'))return;
- $('sv').disabled=true;const ok=await keep(st.who,p.c);$('sv').disabled=false;drawPick();if(!ok)return;const D=$('dlg');
+ $('sv').disabled=true;$('sv').textContent='저장하는 중';const ok=await keep(st.who,p.c);$('sv').disabled=false;drawPick();if(!ok)return;const D=$('dlg');
  D.innerHTML=`<h2>${p.n} 선택을 저장했습니다</h2><p>원하는 날 ${cnt(p.c,'1')} · 안 되는 날 ${cnt(p.c,'2')}</p>`+(API?'<p class="sub">다시 골라 저장하면 새것으로 바뀝니다.</p>':'<p class="sub">지금은 이 휴대폰에만 저장되어 있습니다. 순번을 모으는 분에게 보내 주세요.</p><div class="row"><button class="btn p" data-g="1">카톡으로 보내기</button></div>')+'<div class="row"><button class="btn s" data-g="0">닫기</button></div>';
  D.onclick=v=>{const o=v.target.closest('[data-g]');if(v.target!==D&&!o)return;D.close();if(o&&o.dataset.g==='1')give(myText(),true,'복사했습니다. 카톡에 붙여넣어 보내 주세요')};D.showModal()};
 /* 모으기 */
