@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><link rel="icon" href="data:,">
+<title>2027년 주일 순번 정하기</title>
+<meta property="og:title" content="2027년 주일 순번 정하기"><meta property="og:description" content="원하는 주일을 고르고 카톡으로 보내면 순번이 정해집니다">
+<style>
+:root{--ink:#1c2b2e;--sub:#566468;--line:#cfd8d9;--soft:#f1f5f5;--teal:#00707e;--tealbg:#d5eef0;--och:#8a5a08;--ochbg:#f7e8c9;--r:10px}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;-webkit-text-size-adjust:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #f0a92e;outline-offset:2px}
+header{padding:18px 16px 0}
+h1{font-size:26px;line-height:1.25;margin:0;letter-spacing:-.02em}
+h1 a{color:inherit;text-decoration:none}
+h2{font-size:20px;margin:28px 0 8px;letter-spacing:-.01em}
+.sub{color:var(--sub);margin:4px 0 0}
+nav{display:flex;gap:4px;margin-top:14px;border-bottom:2px solid var(--line)}
+nav button{flex:1;max-width:260px;min-height:50px;border:0;background:none;color:var(--sub);font-weight:600;border-bottom:4px solid transparent;margin-bottom:-2px}
+nav button[aria-selected=true]{color:var(--teal);border-color:var(--teal)}
+main{padding:4px 16px 120px}
+section[hidden],[hidden]{display:none!important}
+label.f{display:block;font-weight:700;margin:18px 0 6px}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:var(--r);padding:11px 13px;background:#fff}
+input[type=text]{max-width:420px;min-height:50px}
+input:focus,textarea:focus{border-color:var(--teal);outline:0}
+.btn{min-height:50px;padding:10px 20px;border-radius:var(--r);border:2px solid var(--teal);background:#fff;color:var(--teal);font-weight:700}
+.btn.p{background:var(--teal);color:#fff}
+.btn.s{min-height:44px;padding:6px 14px;border-color:var(--line);color:var(--ink);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.brush{position:sticky;top:0;z-index:5;background:#fff;padding:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:640px}
+.brush button{min-height:54px;border-radius:var(--r);border:2px solid var(--line);background:#fff;font-weight:700;color:var(--sub);line-height:1.25}
+.brush b{font-variant-numeric:tabular-nums}
+.brush .g[aria-pressed=true]{background:var(--tealbg);border-color:var(--teal);color:var(--teal)}
+.brush .n[aria-pressed=true]{background:var(--ochbg);border-color:#c28a2e;color:var(--och)}
+.year{display:grid;gap:0 40px}
+@media(min-width:900px){.year{grid-template-columns:1fr 1fr}}
+.half{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));gap:6px;align-content:start}
+.half>.h{font-size:13.5px;white-space:nowrap;letter-spacing:-.03em;color:var(--sub);text-align:center;border:0;background:none;padding:6px 0;min-height:44px;border-radius:8px}
+button.h{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+@media(max-width:899px){.half+.half .hd{display:none}.half+.half{margin-top:6px}}
+.m{font-weight:700;align-self:center;font-variant-numeric:tabular-nums}
+.d{min-height:56px;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;padding:3px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;font-variant-numeric:tabular-nums;min-width:0}
+.d .t{font-size:19px;font-weight:600}.d small{font-size:12.5px;color:var(--sub);white-space:nowrap}
+.d.g{background:var(--teal);border-color:var(--teal);color:#fff}.d.g small{color:#fff;font-weight:700}
+.d.n{background:var(--ochbg);border-color:#c28a2e;color:var(--och)}.d.n small{color:var(--och);font-weight:700}
+.d.hol:not(.g):not(.n) small{color:var(--teal);font-weight:600}
+.d.x{border-style:none;background:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:9}
+.bar .btn.p{flex:1;max-width:420px}
+.msg{border-radius:var(--r);padding:12px 14px;background:var(--soft);margin:14px 0}
+.msg.ok{background:var(--tealbg)}.msg.w{background:var(--ochbg)}
+.ppl{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.ppl li{border:1.5px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;align-items:center;gap:10px}
+.ppl li.e{border-style:dashed;color:var(--sub)}
+.ppl .w{flex:1;min-width:0}.ppl .w b{display:block}.ppl .w span{font-size:15px;color:var(--sub)}
+.dot{width:14px;height:34px;border-radius:5px;flex:none}
+.res .d{min-height:62px;color:var(--c);background:var(--b);border-color:transparent}
+.res .d .t{font-size:14px;font-weight:600;opacity:.95}.res .d .w{font-size:16px;font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res .d .k{font-size:12.5px}
+.res .d.dim{opacity:.22}
+.res .d.bad{outline:3px solid #c28a2e;outline-offset:-3px}
+.tally{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin:12px 0}
+.tally button{border:2px solid transparent;border-radius:var(--r);background:var(--b);color:var(--c);text-align:left;padding:9px 12px;min-height:64px;line-height:1.35}
+.tally button[aria-pressed=true]{border-color:var(--c)}
+.tally b{font-size:18px}.tally span{display:block;font-size:14.5px}
+dialog{border:0;border-radius:16px;padding:18px;width:min(420px,calc(100vw - 32px));color:var(--ink);box-shadow:0 12px 50px #0005}
+dialog::backdrop{background:#0b1c1f88}dialog h2{margin:0 0 10px}
+dialog .o{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;margin:6px 0;border:2px solid transparent;border-radius:var(--r);background:var(--b);color:var(--c);min-height:52px;padding:8px 14px;font-weight:700}
+dialog .o small{font-weight:500}dialog .o[aria-pressed=true]{border-color:var(--c)}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:var(--r);width:max-content;max-width:calc(100vw - 32px);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+@media print{nav,.bar,.noprint,#toast{display:none!important}main{padding-bottom:0}.res .d,.tally button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.d{min-height:44px}}
+</style></head><body>
+<header><h1><a href="sunday2027.html" id="home">2027년 주일 순번 정하기</a></h1><p class="sub">다섯 명이 주일 52번을 나누어 맡습니다</p>
+<nav role="tablist"><button role="tab" id="t1" aria-controls="s1">날짜 고르기</button><button role="tab" id="t2" aria-controls="s2">모으기 · 순번</button></nav></header>
+<main>
+<section id="s1" role="tabpanel" aria-labelledby="t1">
+<label class="f" for="nm">이름</label><input type="text" id="nm" maxlength="12" autocomplete="off" placeholder="이름을 적어 주세요">
+<h2>날짜를 눌러 표시해 주세요</h2>
+<p class="sub">한 사람이 10~11번 맡습니다. 원하는 날은 넉넉히 고를수록 맞추기 쉽습니다.<br>「첫째 주」를 누르면 매달 첫째 주가 한꺼번에 표시됩니다.</p>
+<div class="brush"><button class="g" id="bg"></button><button class="n" id="bn"></button></div>
+<div class="year" id="pick"></div>
+<div class="row"><button class="btn s" id="clr">모두 지우기</button></div>
+<div class="bar"><button class="btn p" id="send">내 선택 보내기</button><button class="btn" id="copy1">복사</button></div>
+</section>
+<section id="s2" role="tabpanel" aria-labelledby="t2" hidden>
+<div id="in"></div>
+<div id="org" class="noprint">
+<h2>받은 선택 모으기</h2><p class="sub">카톡으로 받은 글을 그대로 붙여넣으세요. 여러 명 것을 한꺼번에 넣어도 됩니다.</p>
+<div class="row" style="align-items:stretch"><textarea id="paste" rows="3" aria-label="받은 글 붙여넣기" placeholder="여기에 붙여넣기"></textarea></div>
+<div class="row"><button class="btn p" id="add">모으기</button><button class="btn" id="mine">내 선택도 넣기</button></div>
+<ul class="ppl" id="ppl"></ul>
+<div class="row"><input type="text" id="nn" maxlength="12" aria-label="선택 없이 넣을 이름" placeholder="날짜 상관없는 사람" style="flex:1"><button class="btn" id="addn">이름만 넣기</button></div>
+<div class="row"><button class="btn p" id="go">순번 만들기</button><span id="gom" class="sub"></span></div>
+</div>
+<div id="out"></div>
+</section></main>
+<dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const N=5,$=s=>document.getElementById(s),BASE=location.href.split('#')[0],KEY='sunday2027';
+const HOL={'2-7':'설날','6-6':'현충일','8-15':'광복절','10-3':'개천절'};
+const S=[];for(let d=new Date(2027,0,3);d.getFullYear()===2027;d.setDate(d.getDate()+7))S.push({m:d.getMonth()+1,d:d.getDate(),w:Math.ceil(d.getDate()/7)});
+const COL=[['#0b4f8a','#dbe9f7'],['#0d6143','#d9efe4'],['#7a4300','#fbe6cb'],['#6a2c86','#eedff5'],['#3d4a4f','#e2e7e9']];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),lab=i=>S[i].m+'/'+S[i].d,cln=s=>s.replace(/\s+/g,' ').trim().slice(0,12);
+/* 저장 : 이 휴대폰 안에만 */
+let st={me:{n:'',c:'0'.repeat(52)},got:[],res:null};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.me&&o.me.c.length===52)st=o}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* 링크 글자 : 이름 + 52칸(0 상관없음 1 원함 2 안 됨) + 검사 글자 */
+const b64=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64=s=>new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const chk=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')};
+const pack=(s,r)=>{let v=1n;for(const c of s)v=v*BigInt(r)+BigInt(c);return v.toString(36)};
+const unpack=(t,r)=>{let v=0n,o='';for(const c of t)v=v*36n+BigInt(parseInt(c,36));while(v>1n){o=(v%BigInt(r))+o;v/=BigInt(r)}return o};
+const enc=p=>{const b=b64(p.n)+'.'+pack(p.c,3);return b+'.'+chk(b)};
+const dec=t=>{try{const m=t.match(/^([\w-]+)\.([0-9a-z]+)\.([0-9a-z]{2})/);if(!m||chk(m[1]+'.'+m[2])!==m[3])return null;const n=cln(ub64(m[1])),c=unpack(m[2],3);return n&&c.length===52?{n,c}:null}catch(e){return null}};
+const encR=r=>{const b=b64(r.p.map(x=>x.n).join('\n'))+'.'+pack(r.a.join(''),5)+'.'+r.p.map(x=>pack(x.c,3)).join('-');return b+'.'+chk(b)};
+const decR=t=>{try{const m=t.match(/^([\w-]+)\.([0-9a-z]+)\.([0-9a-z-]+)\.([0-9a-z]{2})/);if(!m||chk(m[1]+'.'+m[2]+'.'+m[3])!==m[4])return null;const n=ub64(m[1]).split('\n').map(cln),a=[...unpack(m[2],5)].map(Number),c=m[3].split('-').map(x=>unpack(x,3));
+ return n.length===N&&a.length===52&&c.length===N&&c.every(x=>x.length===52)?{p:n.map((x,i)=>({n:x,c:c[i]})),a}:null}catch(e){return null}};
+/* 순번 짜기 : 횟수 10~11번 고정, 안 되는 날 피하기 > 연속 피하기 > 원하는 날 고르게 > 간격 고르게 */
+function cost(a,p){const h=[0,0,0,0,0],last=[-9,-9,-9,-9,-9];let c=0;
+ for(let i=0;i<52;i++){const q=a[i],k=p[q].c[i];if(k==='2')c+=5000;else if(k==='1')h[q]++;
+  if(last[q]>=0){const g=i-last[q];if(g===1)c+=300;else if(g===2)c+=12;else if(g===3)c+=3;else if(g>8)c+=(g-8)*2}else if(i>8)c+=(i-8)*2;last[q]=i}
+ for(let q=0;q<N;q++){const w=Math.min(p[q].w,10);if(w){const s=Math.max(0,1-h[q]/w);c+=200*s*s+80*s}if(51-last[q]>8)c+=(43-last[q])*2}return c}
+function solve(pp,seed){let x=seed>>>0||1;const rnd=()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296};
+ const p=pp.map(q=>({c:q.c,w:[...q.c].filter(v=>v==='1').length}));let best=null,bc=1e18;
+ for(let r=0;r<6;r++){const o=[0,1,2,3,4];for(let i=4;i;i--){const j=rnd()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
+  let a=S.map((_,i)=>o[i%N]),c=cost(a,p);
+  for(let k=0;k<45000;k++){const T=60*Math.pow(.004,k/45000),i=rnd()*52|0,j=rnd()*52|0;if(a[i]===a[j])continue;const cnt=[0,0,0,0,0];let u=a[i],v=a[j],mv=false;
+   if(rnd()<.15){for(const q of a)cnt[q]++;if(cnt[u]===11&&cnt[v]===10){a[i]=v;mv=true}}
+   if(!mv){a[i]=v;a[j]=u}
+   const d=cost(a,p);if(d<=c||rnd()<Math.exp((c-d)/T)){c=d;if(c<bc){bc=c;best=a.slice()}}else{a[i]=u;if(!mv)a[j]=v}}}
+ return best}
+/* 달력 틀 */
+const WK=['','첫째','둘째','셋째','넷째','다섯째'],at={};S.forEach((s,i)=>at[s.m+'-'+s.w]=i);
+function year(cell,col){let h='';for(const r of[[1,6],[7,12]]){h+='<div class="half"><span class="h hd"></span>';for(let w=1;w<=5;w++)h+=col?`<button class="h hd" data-w="${w}" aria-label="매달 ${WK[w]} 주 모두">${WK[w]} 주</button>`:`<span class="h hd">${WK[w]} 주</span>`;
+ for(let m=r[0];m<=r[1];m++){h+=`<span class="m">${m}월</span>`;for(let w=1;w<=5;w++){const i=at[m+'-'+w];h+=i===undefined?'<span class="d x"></span>':cell(i)}}h+='</div>'}return h}
+let brush='1';
+function drawPick(){const c=st.me.c,g=[...c].filter(x=>x==='1').length,n=[...c].filter(x=>x==='2').length;
+ $('bg').innerHTML=`원하는 날 <b>${g}</b>`;$('bn').innerHTML=`안 되는 날 <b>${n}</b>`;$('bg').setAttribute('aria-pressed',brush==='1');$('bn').setAttribute('aria-pressed',brush==='2');
+ $('pick').innerHTML=year(i=>{const k=c[i],h=HOL[S[i].m+'-'+S[i].d];return `<button class="d ${k==='1'?'g':k==='2'?'n':''} ${h?'hol':''}" data-i="${i}" aria-label="${S[i].m}월 ${S[i].d}일${h?' '+h:''} ${k==='1'?'원함':k==='2'?'안 됨':'표시 없음'}"><span class="t">${S[i].d}</span>${k!=='0'||h?`<small>${k==='1'?'원함':k==='2'?'안 됨':h}</small>`:''}</button>`},true)}
+const put=(i,v)=>{st.me.c=st.me.c.slice(0,i)+v+st.me.c.slice(i+1)};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;let f;
+ if(b.dataset.i!==undefined){const i=+b.dataset.i;put(i,st.me.c[i]===brush?'0':brush);f=`[data-i="${i}"]`}
+ else{const w=+b.dataset.w,l=S.map((s,i)=>i).filter(i=>S[i].w===w),all=l.every(i=>st.me.c[i]===brush);l.forEach(i=>put(i,all?'0':brush));f=`[data-w="${w}"]`}
+ save();drawPick();const el=[...$('pick').querySelectorAll(f)].find(x=>x.offsetParent);el&&el.focus({preventScroll:true})};
+$('bg').onclick=()=>{brush='1';drawPick()};$('bn').onclick=()=>{brush='2';drawPick()};
+$('clr').onclick=()=>{if(/[12]/.test(st.me.c)&&confirm('표시한 날짜를 모두 지울까요?')){st.me.c='0'.repeat(52);save();drawPick()}};
+$('nm').value=st.me.n;$('nm').oninput=()=>{st.me.n=cln($('nm').value);save()};
+let tt;const toast=s=>{$('toast').textContent=s;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),3200)};
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok}}
+async function give(t,sh,ok){if(sh&&navigator.share){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
+ if(await copy(t))toast(ok);else prompt('아래 글을 길게 눌러 복사해 주세요',t)}
+const ready=()=>{if(!st.me.n){toast('이름을 먼저 적어 주세요');$('nm').focus();return false}if(!/[12]/.test(st.me.c)){toast('날짜를 하나 이상 골라 주세요');return false}return true};
+const myText=()=>{const l=v=>S.map((s,i)=>i).filter(i=>st.me.c[i]===v).map(lab).join(', ')||'없음';return `[2027 주일 순번] ${st.me.n}\n원하는 날: ${l('1')}\n안 되는 날: ${l('2')}\n${BASE}#p=${enc(st.me)}`};
+$('send').onclick=()=>ready()&&give(myText(),true,'복사했습니다. 카톡에 붙여넣어 보내 주세요');$('copy1').onclick=()=>ready()&&give(myText(),false,'복사했습니다. 카톡에 붙여넣어 보내 주세요');
+/* 모으기 */
+let view=null,hi=-1;
+function put1(p){const i=st.got.findIndex(x=>x.n===p.n);if(i>=0){if(st.got[i].c===p.c)return '그대로';st.got[i]=p;st.res=null;save();return '바꿈'}if(st.got.length>=N)return '넘침';st.got.push(p);st.res=null;save();return '넣음'}
+function report(ps){const o={};ps.forEach(p=>{(o[put1(p)]??=[]).push(p.n)});const t=[];if(o['넣음'])t.push(o['넣음'].join(', ')+' 선택을 모았습니다');if(o['바꿈'])t.push(o['바꿈'].join(', ')+' 선택을 새것으로 바꿨습니다');if(o['그대로'])t.push(o['그대로'].join(', ')+' 선택은 이미 있습니다');if(o['넘침'])t.push('이미 다섯 명이라 '+o['넘침'].join(', ')+' 선택은 넣지 못했습니다. 한 명을 빼고 다시 넣어 주세요');return [t.join('. ')+'.',!!o['넘침']]}
+$('add').onclick=()=>{const t=$('paste').value,ps=[...t.matchAll(/#p=([\w.-]+)/g)].map(m=>dec(m[1])),ok=ps.filter(Boolean),r=t.match(/#r=([\w.-]+)/);
+ if(!ps.length&&r&&decR(r[1])){view=decR(r[1]);$('paste').value='';drawOrg();return}
+ if(!ps.length){toast('선택 링크가 보이지 않습니다. 받은 글을 끝까지 복사해 주세요');return}
+ let[m,w]=ok.length?report(ok):['',false];if(ok.length<ps.length){m+=` 링크 ${ps.length-ok.length}개는 잘려서 읽지 못했습니다. 다시 받아 주세요.`;w=true}else $('paste').value='';note(m,w);drawOrg()};
+$('mine').onclick=()=>{if(!st.me.n||!/[12]/.test(st.me.c)){toast('「날짜 고르기」에서 이름과 날짜를 먼저 골라 주세요');return}note(...report([{...st.me}]));drawOrg()};
+$('addn').onclick=()=>{const n=cln($('nn').value);if(!n){$('nn').focus();return}if(st.got.some(x=>x.n===n)){toast('이미 있는 이름입니다');return}$('nn').value='';note(...report([{n,c:'0'.repeat(52)}]));drawOrg()};
+const note=(m,w)=>{$('in').innerHTML=m?`<p class="msg ${w?'w':'ok'}" role="status">${esc(m)}</p>`:''};
+const cnt=(c,v)=>[...c].filter(x=>x===v).length;
+function drawOrg(){$('ppl').innerHTML=Array.from({length:N},(_,i)=>{const p=st.got[i];return p?`<li><span class="dot" style="background:${COL[i][0]}"></span><span class="w"><b>${esc(p.n)}</b><span>${/[12]/.test(p.c)?`원하는 날 ${cnt(p.c,'1')} · 안 되는 날 ${cnt(p.c,'2')}`:'아무 날이나 괜찮음'}</span></span><button class="btn s" data-x="${i}" aria-label="${esc(p.n)} 빼기">빼기</button></li>`:`<li class="e">${i+1}번째 사람 기다리는 중</li>`}).join('');
+ const k=N-st.got.length;$('go').disabled=k>0;$('gom').textContent=k?`${k}명 더 모이면 만들 수 있습니다`:'';$('org').hidden=!!view;drawRes()}
+$('ppl').onclick=e=>{const b=e.target.closest('[data-x]');if(!b)return;const p=st.got[+b.dataset.x];if(confirm(p.n+' 선택을 뺄까요?')){st.got.splice(+b.dataset.x,1);st.res=null;save();note('');drawOrg()}};
+function make(){$('go').disabled=true;$('gom').textContent='순번을 짜는 중입니다';setTimeout(()=>{const old=st.res&&st.res.a.join('');let a;for(let t=0;t<4;t++){a=solve(st.got,(Math.random()*4e9)|1);if(a.join('')!==old)break}st.res={p:st.got.map(x=>({...x})),a};save();hi=-1;drawOrg();$('out').scrollIntoView({block:'start'})},30)}
+$('go').onclick=make;
+const cur=()=>view||st.res;
+function drawRes(){const r=cur();if(!r){$('out').innerHTML='';return}const bad=[],near=[];r.a.forEach((q,i)=>{if(r.p[q].c[i]==='2')bad.push(lab(i)+' '+r.p[q].n);if(i&&r.a[i-1]===q)near.push(lab(i-1)+'·'+lab(i)+' '+r.p[q].n)});
+ let h=`<h2>2027년 주일 순번</h2>`;if(bad.length)h+=`<p class="msg w">안 되는 날에 들어간 곳: ${esc(bad.join(', '))}. 날짜를 눌러 바꾸거나 선택을 다시 받아 주세요.</p>`;if(near.length)h+=`<p class="msg w">두 주 연달아 맡은 곳: ${esc(near.join(', '))}</p>`;
+ h+='<p class="sub noprint">이름을 누르면 그 사람 날짜만 보입니다.'+(view?'':' 날짜를 누르면 맡는 사람을 바꿀 수 있습니다.')+'</p><div class="tally">';
+ r.p.forEach((p,q)=>{const n=r.a.filter(x=>x===q).length,g=r.a.filter((x,i)=>x===q&&p.c[i]==='1').length;h+=`<button data-q="${q}" aria-pressed="${hi===q}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><b>${esc(p.n)}</b><span>${n}번${cnt(p.c,'1')?` · 원하는 날 ${g}번`:''}</span></button>`});
+ h+='</div><div class="year res">'+year(i=>{const q=r.a[i],p=r.p[q],k=p.c[i],ho=HOL[S[i].m+'-'+S[i].d],T=view?'span':'button';return `<${T} class="d ${k==='2'?'bad':''} ${hi>=0&&hi!==q?'dim':''}" data-r="${i}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><span class="t">${lab(i)}</span><span class="w">${esc(p.n)}</span>${ho?`<span class="k">${ho}</span>`:''}</${T}>`})+'</div>';
+ h+=`<div class="row noprint"><button class="btn p" id="sr">순번 보내기</button><button class="btn" id="cr">복사</button><button class="btn" id="pr">인쇄</button>${view?'<button class="btn" id="cl">내가 모은 화면으로</button>':'<button class="btn" id="re">다시 짜기</button>'}</div>`;
+ $('out').innerHTML=h;$('sr').onclick=()=>give(resText(r),true,'복사했습니다. 카톡에 붙여넣어 보내 주세요');$('cr').onclick=()=>give(resText(r),false,'복사했습니다');$('pr').onclick=()=>window.print();if($('cl'))$('cl').onclick=()=>{view=null;hi=-1;note('');drawOrg()};if($('re'))$('re').onclick=()=>{if(confirm('새로 짜면 손으로 바꾼 것도 사라집니다. 다시 짤까요?'))make()}}
+const resText=r=>'[2027년 주일 순번]\n'+r.p.map((p,q)=>`${p.n} (${r.a.filter(x=>x===q).length}번): ${r.a.map((x,i)=>x===q?lab(i):'').filter(Boolean).join(', ')}`).join('\n')+`\n달력으로 보기\n${BASE}#r=${encR(r)}`;
+$('out').onclick=e=>{const q=e.target.closest('[data-q]');if(q){hi=hi===+q.dataset.q?-1:+q.dataset.q;drawRes();$('out').querySelector(`[data-q="${q.dataset.q}"]`).focus({preventScroll:true});return}
+ const b=e.target.closest('button[data-r]');if(!b)return;const i=+b.dataset.r,r=st.res,D=$('dlg');
+ D.innerHTML=`<h2>${S[i].m}월 ${S[i].d}일</h2>`+r.p.map((p,q)=>`<button class="o" data-o="${q}" aria-pressed="${r.a[i]===q}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><span>${esc(p.n)}</span><small>${p.c[i]==='1'?'원함':p.c[i]==='2'?'안 됨':'상관없음'} · 지금 ${r.a.filter(x=>x===q).length}번</small></button>`).join('')+'<div class="row"><button class="btn s" data-o="-1">닫기</button></div>';
+ D.onclick=v=>{const o=v.target.closest('[data-o]');if(v.target===D){D.close();return}if(!o)return;if(+o.dataset.o>=0){r.a[i]=+o.dataset.o;save();drawRes()}D.close()};D.showModal()};
+function tab(n){for(const k of[1,2]){$('s'+k).hidden=k!==n;$('t'+k).setAttribute('aria-selected',k===n)}if(n===2)drawOrg()}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+function open1(){const h=location.hash;let m;if(m=h.match(/^#p=(.+)/)){const p=dec(m[1]);history.replaceState(null,'',BASE);if(p)note(...report([p]));else note('링크가 잘려 읽지 못했습니다. 보낸 분께 다시 받아 주세요.',true);view=null;tab(2)}
+ else if(m=h.match(/^#r=(.+)/)){const r=decR(m[1]);if(r){view=r;note('')}else note('링크가 잘려 읽지 못했습니다. 보낸 분께 다시 받아 주세요.',true);tab(2)}else tab(1)}
+drawPick();open1();addEventListener('hashchange',open1);
+</script></body></html>
