@@ -47,7 +47,8 @@ button.h{text-decoration:underline;text-underline-offset:3px;text-decoration-col
 .d.g{background:var(--teal);border-color:var(--teal);color:#fff}.d.g small{color:#fff;font-weight:700}
 .d.n{background:var(--ochbg);border-color:#c28a2e;color:var(--och)}.d.n small{color:var(--och);font-weight:700}
 .d.hol:not(.g):not(.n) small{color:var(--teal);font-weight:600}
-.d.op{border-style:dashed;cursor:not-allowed}
+.d.op{border-style:dashed;cursor:not-allowed}.d.op small{white-space:normal;text-align:center}
+.d small.ju{color:#6a2c86;font-weight:700}.d.g small.ju{color:#fff}
 .d.x{border-style:none;background:none}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:9}
 .bar .btn.p{flex:1;max-width:420px}
@@ -89,7 +90,7 @@ dialog .o small{font-weight:500}dialog .o[aria-pressed=true]{border-color:var(--
 <div class="names" id="names" role="group" aria-labelledby="nh"></div>
 <div id="cal" hidden>
 <h2>날짜를 눌러 표시해 주세요</h2>
-<p class="sub">한 사람이 10~11번 맡습니다. 원하는 날은 넉넉히 고를수록 맞추기 쉽습니다.<br>「첫째 주」를 누르면 매달 첫째 주가 한꺼번에 표시됩니다.<br>신언 오프닝을 맡은 주일은 시간이 겹쳐 자동으로 빠집니다. (상반기 봉사표 기준)</p>
+<p class="sub">한 사람이 10~11번 맡습니다. 원하는 날은 넉넉히 고를수록 맞추기 쉽습니다.<br>「첫째 주」를 누르면 매달 첫째 주가 한꺼번에 표시됩니다.<br>신언 오프닝을 맡은 주일은 시간이 겹쳐 자동으로 빠집니다. <br>주의상 봉사는 겹쳐도 되어 표시만 했습니다. (상반기 봉사표 기준)</p>
 <div class="brush"><button class="g" id="bg"></button><button class="n" id="bn"></button></div>
 <div class="year" id="pick"></div>
 <div class="row"><button class="btn s" id="clr">모두 지우기</button></div>
@@ -121,6 +122,9 @@ const COL=[['#0b4f8a','#dbe9f7'],['#0d6143','#d9efe4'],['#7a4300','#fbe6cb'],['#
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),lab=i=>S[i].m+'/'+S[i].d,cln=s=>s.replace(/\s+/g,' ').trim().slice(0,12);
 /* 2027 상반기 봉사표의 신언 오프닝 : 시간이 겹쳐 그 사람은 그날 순번을 맡지 않음 (하반기 표가 나오면 여기에 추가) */
 const OPEN={'고대윤':['1/10','6/13'],'최민석':['2/14'],'이인창':['2/21'],'김인철':['1/31','6/27'],'고정의':['2/28']};
+/* 주의상 봉사 : 겹쳐도 되므로 표시만 함 */
+const JU={'고대윤':['1/3','3/14','4/25','6/27'],'최민석':['1/31','3/21','5/9','6/13'],'이인창':['2/7','3/7','5/16'],'김인철':['1/24','3/14','5/2','6/20'],'고정의':['2/14','4/25','6/27']};
+const isJu=(n,i)=>!!JU[n]&&JU[n].includes(lab(i));
 const isOp=(n,i)=>!!OPEN[n]&&OPEN[n].includes(lab(i)),fix=p=>({...p,c:[...p.c].map((k,i)=>isOp(p.n,i)?'2':k).join('')});
 /* 저장 */
 const okc=c=>typeof c==='string'&&/^[012]{52}$/.test(c);
@@ -164,7 +168,7 @@ function drawNames(){$('names').innerHTML=NAMES.map((n,i)=>`<button data-w="${i}
 $('names').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const i=+b.dataset.w;st.who=i;if(st.my[i]===Z&&st.got[i])st.my[i]=st.got[i].c;save();drawPick();$('names').querySelector(`[data-w="${i}"]`).focus({preventScroll:true})};
 function drawPick(){drawNames();if(st.who<0)return;const c=fix(me()).c,g=[...c].filter(x=>x==='1').length,n=[...c].filter(x=>x==='2').length;
  $('bg').innerHTML=`원하는 날 <b>${g}</b>`;$('bn').innerHTML=`안 되는 날 <b>${n}</b>`;$('bg').setAttribute('aria-pressed',brush==='1');$('bn').setAttribute('aria-pressed',brush==='2');
- $('pick').innerHTML=year(i=>{const k=c[i],h=HOL[S[i].m+'-'+S[i].d];if(isOp(me().n,i))return `<button class="d n op" data-i="${i}" aria-disabled="true" aria-label="${S[i].m}월 ${S[i].d}일 신언 오프닝이라 고를 수 없음"><span class="t">${S[i].d}</span><small>오프닝</small></button>`;return `<button class="d ${k==='1'?'g':k==='2'?'n':''} ${h?'hol':''}" data-i="${i}" aria-label="${S[i].m}월 ${S[i].d}일${h?' '+h:''} ${k==='1'?'원함':k==='2'?'안 됨':'표시 없음'}"><span class="t">${S[i].d}</span>${k!=='0'||h?`<small>${k==='1'?'원함':k==='2'?'안 됨':h}</small>`:''}</button>`},true)}
+ $('pick').innerHTML=year(i=>{const k=c[i],h=HOL[S[i].m+'-'+S[i].d];if(isOp(me().n,i))return `<button class="d n op" data-i="${i}" aria-disabled="true" aria-label="${S[i].m}월 ${S[i].d}일 신언 오프닝이라 고를 수 없음"><span class="t">${S[i].d}</span><small>신언 오프닝</small></button>`;return `<button class="d ${k==='1'?'g':k==='2'?'n':''} ${h?'hol':''}" data-i="${i}" aria-label="${S[i].m}월 ${S[i].d}일${h?' '+h:''} ${k==='1'?'원함':k==='2'?'안 됨':'표시 없음'}${isJu(me().n,i)?', 주의상 봉사':''}"><span class="t">${S[i].d}</span>${k!=='0'||h?`<small>${k==='1'?'원함':k==='2'?'안 됨':h}</small>`:''}${isJu(me().n,i)?'<small class="ju">주의상</small>':''}</button>`},true)}
 const put=(i,v)=>{const c=me().c;st.my[st.who]=c.slice(0,i)+v+c.slice(i+1)};
 $('pick').onclick=e=>{const b=e.target.closest('button');if(!b)return;let f;
  if(b.dataset.i!==undefined){const i=+b.dataset.i;if(isOp(me().n,i)){toast('신언 오프닝과 시간이 겹쳐 고를 수 없습니다');return}put(i,me().c[i]===brush?'0':brush);f=`[data-i="${i}"]`}
@@ -208,13 +212,13 @@ function drawRes(){const r=cur();if(!r){$('out').innerHTML='';return}const bad=[
  let h=`<h2>2027년 주일 순번</h2>`;if(bad.length)h+=`<p class="msg w">안 되는 날에 들어간 곳: ${esc(bad.join(', '))}. 날짜를 눌러 바꾸거나 선택을 다시 받아 주세요.</p>`;if(near.length)h+=`<p class="msg w">두 주 연달아 맡은 곳: ${esc(near.join(', '))}</p>`;
  h+='<p class="sub noprint">이름을 누르면 그 사람 날짜만 보입니다.'+(view?'':' 날짜를 누르면 맡는 사람을 바꿀 수 있습니다.')+'</p><div class="tally">';
  r.p.forEach((p,q)=>{const n=r.a.filter(x=>x===q).length,g=r.a.filter((x,i)=>x===q&&p.c[i]==='1').length;h+=`<button data-q="${q}" aria-pressed="${hi===q}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><b>${esc(p.n)}</b><span>${n}번${cnt(p.c,'1')?` · 원하는 날 ${g}번`:''}</span></button>`});
- h+='</div><div class="year res">'+year(i=>{const q=r.a[i],p=r.p[q],k=p.c[i],ho=HOL[S[i].m+'-'+S[i].d],T=view?'span':'button';return `<${T} class="d ${k==='2'?'bad':''} ${hi>=0&&hi!==q?'dim':''}" data-r="${i}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><span class="t">${lab(i)}</span><span class="w">${esc(p.n)}</span>${ho?`<span class="k">${ho}</span>`:''}</${T}>`})+'</div>';
+ h+='</div><div class="year res">'+year(i=>{const q=r.a[i],p=r.p[q],k=p.c[i],ho=HOL[S[i].m+'-'+S[i].d],T=view?'span':'button';return `<${T} class="d ${k==='2'?'bad':''} ${hi>=0&&hi!==q?'dim':''}" data-r="${i}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><span class="t">${lab(i)}</span><span class="w">${esc(p.n)}</span>${ho?`<span class="k">${ho}</span>`:''}${isJu(p.n,i)?'<span class="k">주의상</span>':''}</${T}>`})+'</div>';
  h+=`<div class="row noprint"><button class="btn p" id="sr">순번 보내기</button><button class="btn" id="cr">복사</button><button class="btn" id="pr">인쇄</button>${view?'<button class="btn" id="cl">내가 모은 화면으로</button>':'<button class="btn" id="re">다시 짜기</button>'}</div>`;
  $('out').innerHTML=h;$('sr').onclick=()=>give(resText(r),true,'복사했습니다. 카톡에 붙여넣어 보내 주세요');$('cr').onclick=()=>give(resText(r),false,'복사했습니다');$('pr').onclick=()=>window.print();if($('cl'))$('cl').onclick=()=>{view=null;hi=-1;note('');drawOrg()};if($('re'))$('re').onclick=()=>{if(confirm('새로 짜면 손으로 바꾼 것도 사라집니다. 다시 짤까요?'))make()}}
 const resText=r=>'[2027년 주일 순번]\n'+r.p.map((p,q)=>`${p.n} (${r.a.filter(x=>x===q).length}번): ${r.a.map((x,i)=>x===q?lab(i):'').filter(Boolean).join(', ')}`).join('\n')+`\n달력으로 보기\n${BASE}#r=${encR(r)}`;
 $('out').onclick=e=>{const q=e.target.closest('[data-q]');if(q){hi=hi===+q.dataset.q?-1:+q.dataset.q;drawRes();$('out').querySelector(`[data-q="${q.dataset.q}"]`).focus({preventScroll:true});return}
  const b=e.target.closest('button[data-r]');if(!b)return;const i=+b.dataset.r,r=st.res,D=$('dlg');
- D.innerHTML=`<h2>${S[i].m}월 ${S[i].d}일</h2>`+r.p.map((p,q)=>`<button class="o" data-o="${q}" aria-pressed="${r.a[i]===q}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><span>${esc(p.n)}</span><small>${isOp(p.n,i)?'신언 오프닝':p.c[i]==='1'?'원함':p.c[i]==='2'?'안 됨':'상관없음'} · 지금 ${r.a.filter(x=>x===q).length}번</small></button>`).join('')+'<div class="row"><button class="btn s" data-o="-1">닫기</button></div>';
+ D.innerHTML=`<h2>${S[i].m}월 ${S[i].d}일</h2>`+r.p.map((p,q)=>`<button class="o" data-o="${q}" aria-pressed="${r.a[i]===q}" style="--c:${COL[q][0]};--b:${COL[q][1]}"><span>${esc(p.n)}</span><small>${isOp(p.n,i)?'신언 오프닝':p.c[i]==='1'?'원함':p.c[i]==='2'?'안 됨':'상관없음'}${isJu(p.n,i)?' · 주의상':''} · 지금 ${r.a.filter(x=>x===q).length}번</small></button>`).join('')+'<div class="row"><button class="btn s" data-o="-1">닫기</button></div>';
  D.onclick=v=>{const o=v.target.closest('[data-o]');if(v.target===D){D.close();return}if(!o)return;if(+o.dataset.o>=0){r.a[i]=+o.dataset.o;save();drawRes()}D.close()};D.showModal()};
 function tab(n){for(const k of[1,2]){$('s'+k).hidden=k!==n;$('t'+k).setAttribute('aria-selected',k===n)}if(n===2)drawOrg()}
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>{tab(2);pull()};
